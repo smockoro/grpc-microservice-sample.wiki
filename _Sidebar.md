@@ -1,5 +1,5 @@
 - Cloud Spanner
 - Cloud SQL
 - PostgreSQL
-- Mysql
+- MySQL
 - GRPC
