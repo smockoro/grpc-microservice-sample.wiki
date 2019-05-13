@@ -2,4 +2,4 @@
 - Cloud SQL
 - PostgreSQL
 - MySQL
-- GRPC
+- gRPC
