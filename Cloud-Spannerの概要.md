@@ -448,7 +448,7 @@ func readUsingIndex(ctx context.Context, w io.Writer, client *spanner.Client) er
 更に、仮に`Txn2`で`A`への書き込みが、`c1`より早く発生しても、書き込みロックを取得しているので問題ない（きがする）。
 
 #### 実装サンプル
-```
+```sql
 CREATE TABLE Albums (
   SingerId        INT64 NOT NULL,
   AlbumId         INT64 NOT NULL,
@@ -459,7 +459,7 @@ CREATE TABLE Albums (
 上記テーブルを想定する。
 `Alubums(1,1)`へ`Albums(2,2)`のBudgetから$200,000を移す場合の例が以下
 
-```
+```go
 func writeWithTransaction(ctx context.Context, w io.Writer, client *spanner.Client) error {
         _, err := client.ReadWriteTransaction(ctx, func(ctx context.Context, txn *spanner.ReadWriteTransaction) error {
                 getBudget := func(key spanner.Key) (int64, error) {
