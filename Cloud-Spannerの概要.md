@@ -196,7 +196,7 @@ CREATE TABLE Songs (
 ## インデックス
 インデックスの作成において考慮がいるポイントは下記3点
 - インデックスの貼り方（範囲）
-- Strong句
+- STORING句
 - Nullインデックス
 - Uniqueインデックス
 
@@ -217,7 +217,7 @@ CREATE INDEX SongsBySingerAlbumSongName ON Songs(SingerId, AlbumId, SongName),
 ```
 とできるらしい。
 
-#### String句
+#### STORING句
 インデックスに列のコピーをもたせるらしい
 ```sql
 CREATE INDEX AlbumsByAlbumTitle2 ON Albums(AlbumTitle) STORING (MarketingBudget)
@@ -230,7 +230,7 @@ Nullを含まないインデックスの作り方は、
 ```sql
 CREATE NULL_FILTERED INDEX SingersByFirstLastNameNoNulls ON Singers(FirstName, LastName)
 ```
-というように`Null_FILTED`をつけてあげるらしい。
+というように`NULL_FILTERED`をつけてあげるらしい。
 ただしこうすると、Nullを結果に含むクエリにはインデックスが働かなくなる。
 
 例えば、
@@ -262,7 +262,7 @@ SpanenerはPaxosベースの同期レプリケーションを行っている。
 スプリットの保存と複製もPaxosが行う。
 Paxosレプリカセット内で下記の種類のレプリカが存在し役割を持つ。
 
-|レプリカの種類| 投票権があるか |リーダになれるか |読み込み処理が可能か|書き込み処理が可能か|
+|レプリカの種類| 投票権があるか |リーダになれるか |読み込み処理受付できる|書き込み処理受付できる|
 |---|---|---|---|---|
 |リーダ(読み書きの中のリーダ)  |○|-|○|○|
 |読み書き  |○|○|○|x|
