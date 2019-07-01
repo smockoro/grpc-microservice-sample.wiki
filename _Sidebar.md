@@ -4,3 +4,4 @@
 #### gRPC
 #### MySQL
 #### PostgreSQL
+#### sqlx
