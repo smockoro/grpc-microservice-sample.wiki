@@ -129,8 +129,8 @@ res, err := c.QueryContext(ctx,
 rows, err := c.QueryContext(ctx, "SELECT `id`, `name`, `age`, `mail`, `address` FROM users")
 ```
 
-ここでは、`QueryxContext`を利用した変更を行う。
-理由としては、`QueryContext`を利用して返却された、`sqlx.Rows`にある`StructScan`メソッドを利用したいからである。
+ここでは、`sqlx`の`QueryxContext`を利用した変更を行う。
+理由としては、`QueryxContext`を利用して返却された、`sqlx.Rows`にある`StructScan`メソッドを利用したいからである。
 
 変更後の各クエリ呼び出しは下記となる。
 
@@ -191,7 +191,7 @@ for rows.Next() {
 
 ※`new`からしれっと`var`で定義するやり方に変更したのは記法を揃えたいからだけ。
 
-#### `Update`での利用検討
+#### `Update`メソッドでの利用検討
 こちらは、渡された`*api.User`を用いてクエリを発行することがメインなので、`Insert`のときと同様に`NamedExecContext`を利用することが良い。
 
 実際の変更は下記である。
@@ -208,7 +208,7 @@ res, err := u.db.NamedExecContext(ctx,
 	user)
 ```
 
-#### `Delete`での利用検討
+#### `Delete`メソッドでの利用検討
 `Delete`では`NamedExecContext`を利用するほどプレースホルダーに要素が存在しないため、標準の`ExecContext`を利用する方式とした。
 
 ```go
