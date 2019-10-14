@@ -6,3 +6,4 @@
 #### PostgreSQL
 #### sqlx
 - [sqlxの利用記録](https://github.com/smockoro/grpc-microservice-sample/wiki/sqlx%E3%81%AE%E5%88%A9%E7%94%A8%E8%A8%98%E9%8C%B2)
+- Redisの利用記録
